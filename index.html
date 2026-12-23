@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi"><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; object-src &#x27;none&#x27;; img-src &#x27;self&#x27; data:; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; font-src &#x27;self&#x27;; connect-src &#x27;none&#x27;; form-action mailto:; media-src &#x27;none&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; script-src-attr &#x27;none&#x27;; script-src &#x27;sha256-zXhiGtZas8bHMSgIXQE4DHJ9ox1POScBNHj67cc1C9o=&#x27; &#x27;sha256-dCNOmK/nSY+12vHzasLXiswzlGT5UHA7jAGYkvmCuQs=&#x27; &#x27;sha256-mTsKKdk3AQU9GpnbDsuW1bDfklzAmBfUvlxmy+VgVqk=&#x27; &#x27;sha256-YKhy3LazYatF2PRqCARp9eeAM/cS9kT/wPsxIKW/rpE=&#x27; &#x27;sha256-89dDjQdwlOhl5lZYcig1ITsPO2UIB6kD7VmqlGvcj7w=&#x27; &#x27;sha256-8WIlCOgDj5zhKf2CBhUXc9D34tSaNFRrcKupGpAMSwo=&#x27; &#x27;sha256-BeezYPjKZvzPDOhajqr/cXZt5rMYKkEfT71AsWHYz7Y=&#x27; &#x27;sha256-EhXQGTuZku+y8M7BgQqhWD0F3wnKFl0xGYvCLqa9pqA=&#x27; &#x27;sha256-OEYE8nH/F0hTG0l4CNW2DBPWnWuBkZGlY8vPNcyaF6E=&#x27; &#x27;sha256-O47eoV8EK8W8cVqFp9nxHSgPI+25VOhI2dFWvXlQIDc=&#x27; &#x27;sha256-/w5vNDyVvFK7etWBcFGyangVskAG7UrElczvbR1E8kY=&#x27; &#x27;sha256-PPHoSSh86fxewqGFvaFSjPFGskv+r8SGVviVVls9pHA=&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; object-src &#x27;none&#x27;; img-src &#x27;self&#x27; data:; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; font-src &#x27;self&#x27;; connect-src &#x27;none&#x27;; form-action mailto:; media-src &#x27;none&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; script-src-attr &#x27;none&#x27;; script-src &#x27;sha256-zXhiGtZas8bHMSgIXQE4DHJ9ox1POScBNHj67cc1C9o=&#x27; &#x27;sha256-dCNOmK/nSY+12vHzasLXiswzlGT5UHA7jAGYkvmCuQs=&#x27; &#x27;sha256-0KeZa3Mdgq6KPjKze0K5PVnqtY9s75Pdb5/haTgAL7w=&#x27; &#x27;sha256-YKhy3LazYatF2PRqCARp9eeAM/cS9kT/wPsxIKW/rpE=&#x27; &#x27;sha256-89dDjQdwlOhl5lZYcig1ITsPO2UIB6kD7VmqlGvcj7w=&#x27; &#x27;sha256-8WIlCOgDj5zhKf2CBhUXc9D34tSaNFRrcKupGpAMSwo=&#x27; &#x27;sha256-BeezYPjKZvzPDOhajqr/cXZt5rMYKkEfT71AsWHYz7Y=&#x27; &#x27;sha256-EhXQGTuZku+y8M7BgQqhWD0F3wnKFl0xGYvCLqa9pqA=&#x27; &#x27;sha256-OEYE8nH/F0hTG0l4CNW2DBPWnWuBkZGlY8vPNcyaF6E=&#x27; &#x27;sha256-wOdFPz7gtr8Se2FJVNNEmwHqNzOBfbWlIWMlEGTDFyU=&#x27; &#x27;sha256-/w5vNDyVvFK7etWBcFGyangVskAG7UrElczvbR1E8kY=&#x27; &#x27;sha256-PPHoSSh86fxewqGFvaFSjPFGskv+r8SGVviVVls9pHA=&#x27;">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>VNITS | Giải pháp công nghệ thông tin cho doanh nghiệp</title>
 <meta name="description" content="VNITS tư vấn, thiết kế, triển khai và bảo trì hạ tầng CNTT, mạng, máy chủ, an ninh mạng, camera AI và hệ thống tự động hóa cho doanh nghiệp Việt Nam.">
@@ -64,9 +64,10 @@ img{display:block;max-width:100%}
 .headline-box{position:relative;margin:22px auto 12px;max-width:1100px;min-height:1em}
 .headline-box h1{font-weight:750;font-size:clamp(54px,7.1vw,110px);letter-spacing:-.07em;line-height:1.02;position:relative}
 .headline-box h1 span.accent{color:var(--blue)}
+@media(prefers-reduced-motion:no-preference){.headline-box h1{animation:vnits-headline-enter .35s ease-out both}@keyframes vnits-headline-enter{from{transform:translateY(5px)}to{transform:none}}}
 .headline-box h1 .char{display:inline-block;opacity:0;transform:translateY(.4em);transition:opacity .28s,transform .5s var(--ease)}
 .headline-box h1 .char.visible{opacity:1;transform:none}
-.pixel-row{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:22px;pointer-events:none}
+.pixel-row{display:none!important}
 .pix{width:62px;height:62px;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr);transform:scale(.1);opacity:0;transition:transform .55s var(--ease),opacity .38s}
 .pix.on{transform:scale(1);opacity:1}
 .pix.out{transform:scale(.08,.5) rotate(-45deg);opacity:0}
@@ -824,26 +825,12 @@ function modalExtra(x){
  let open=false;const draw=()=>{box.innerHTML=projectMeta(x)+(open?projectInfo(x,true):'');more.textContent=open?'Thu gọn':'Xem thêm';more.setAttribute('aria-expanded',open)};
  more.onclick=()=>{open=!open;draw()};draw();
 }
-const reduced=matchMedia('(prefers-reduced-motion: reduce)'), words=['Kết nối','vạn khả năng.'];
-words.forEach((word,i)=>{$('#word'+(i+1)).innerHTML=Array.from(word).map(c=>c===' '?'&nbsp;':'<span class="char">'+escapeText(c)+'</span>').join('')});
-const pixels=[
-['..bbb..','.bwwbb.','bwwwwwb','bbbbbbb','..bbb..','..bbb..','.bbbbb.'],
-['.kkkkk.','kbwwbk.','kkkkkk.','.b...b.','b.....b','bbbbbbb','..b.b..'],
-['..bbb..','.bbobb.','bbowobb','bbowobb','.bbobb.','..bbb..','...b...'],
-['.bbbbb.','bkkkkkb','bkbkbkb','bkkkkkb','bkbkbkb','bkkkkkb','.bbbbb.'],
-['...b...','..b.b..','.b...b.','b..o..b','.b...b.','..b.b..','...b...']
-],palette={b:'#397ab1',w:'#e0eef8',k:'#183b55',o:'#ed9b58'};
-$('.pixel-row').innerHTML=pixels.map(grid=>'<div class="pix">'+grid.join('').split('').map(v=>'<i style="background:'+(palette[v]||'transparent')+'"></i>').join('')+'</div>').join('');
-const pix=$$('.pix'),chars=$$('.char');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)'), words=['Giải pháp','Công nghệ thông tin'];
+// Keep headline text readable throughout initial motion and language changes.
 function vneIntro(){
+ const row=$('.pixel-row'); if(row){row.replaceChildren();row.hidden=true}
  setTimeout(size,0);
- if(reduced.matches){$$('.char').forEach(c=>c.classList.add('visible'));return}
- // Mỗi từ là một khối không ngắt, tránh đứt chữ giữa chừng trên điện thoại
- ['#word1','#word2'].forEach(id=>{const el=$(id);el.innerHTML=el.textContent.trim().split(/\s+/).map(w=>'<span style="display:inline-block;white-space:nowrap">'+Array.from(w).map(c=>'<span class="char">'+escapeText(c)+'</span>').join('')+'</span>').join(' ')});
- const letters=$$('.headline-box .char'),total=190+letters.length*39;
- pix.forEach((p,i)=>setTimeout(()=>p.classList.add('on'),100+i*90));
- setTimeout(()=>{pix.forEach((p,i)=>setTimeout(()=>p.classList.add('out'),i*100));letters.forEach((c,i)=>setTimeout(()=>c.classList.add('visible'),190+i*39))},750);
- setTimeout(()=>$('.pixel-row').style.display='none',Math.max(1850,750+total))}
+}
 const cardLayer=$('.cards');cardLayer.innerHTML=Array.from({length:6},(_,i)=>projectData[i%projectData.length]).map((d,i)=>'<div class="motion-card"><div class="photo" style="background-image:url('+ASSET[d[2]]+')"></div><div class="card-label"><small>'+escapeText(d[1])+'</small><b>'+escapeText(d[0])+'</b></div></div>').join('');
 const cards=$$('.motion-card'),story=$('.story'),hero=$('.hero-copy'),panel=$('.panel'),copy=$('.panel .copy'),monitor=$('.monitor'),cover=$('.cover'),footer=$('.story-footer'),nav=$('.nav'),start=performance.now();let cw=190,displayed=[],pSmooth=0,last=start;
 let floorY=0,framePending=0,lastPhase=-1;
@@ -1359,9 +1346,12 @@ function run(){
  for(let n;n=w.nextNode();)swap(n,'t',n.data,v=>n.data=v);
  document.querySelectorAll('[placeholder]').forEach(e=>swap(e,'p',e.placeholder,v=>e.placeholder=v));
  // tiêu đề trang chủ được tách từng chữ nên đổi cả cụm
- document.querySelectorAll('#word1,#word2').forEach(e=>{e.dataset.vi??=e.innerHTML;const want=cur();if((e.dataset.lang||'vi')===want)return;
-  if(want==='en'){e.dataset.vi=e.innerHTML;e.textContent=e.id==='word1'?'IT':'Solutions'}else e.innerHTML=e.dataset.vi;e.dataset.lang=want});
- document.documentElement.lang=cur();btn.textContent=lang==='vi'?'EN':'VI';btn.title=lang==='vi'?'View in English':'Xem tiếng Việt';btn.setAttribute('aria-label',btn.title);
+ const want=cur(), headline=want==='en'?['IT','Solutions']:words;
+ ['word1','word2'].forEach((id,i)=>{const e=document.getElementById(id);if(e.textContent!==headline[i]||e.childElementCount)e.textContent=headline[i];e.dataset.lang=want});
+ const heroTitle=document.querySelector('.hero-copy h1'),label=headline.join(' ');
+ if(heroTitle.getAttribute('aria-label')!==label)heroTitle.setAttribute('aria-label',label);
+ document.title=want==='en'?'VNITS | IT Solutions for Businesses':'VNITS | Giải pháp công nghệ thông tin cho doanh nghiệp';
+ document.documentElement.lang=want;btn.textContent=lang==='vi'?'EN':'VI';btn.title=lang==='vi'?'View in English':'Xem tiếng Việt';btn.setAttribute('aria-label',btn.title);
  obs.observe(document.body,{subtree:true,childList:true,characterData:true});
 }
 btn.onclick=()=>{lang=lang==='vi'?'en':'vi';try{localStorage.setItem('vnits-lang',lang)}catch{}run();dispatchEvent(new Event('resize'))};
