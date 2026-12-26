@@ -6,8 +6,8 @@ window.VNITS_PROJECTS = [
     "sourceName": "",
     "draft": false,
     "vi": {
-      "title": "NewLandVJ Long An",
-      "category": "Hạ tầng IT & Camera",
+      "title": "Trời má Long an",
+      "category": "Hạ tầng IT & Camera An sờ ninh",
       "description": "Thiết kế và thi công hạ tầng CNTT cho nhà kho và nhà xưởng NewLandVJ, phục vụ khu vực kho thường, kho mát, kho đông lạnh và văn phòng. Phạm vi gồm hệ thống cáp, phòng máy chủ, tủ rack, mạng LAN, Wi-Fi, CCTV, VoIP và hỗ trợ vận hành.",
       "location": "Long An (nay thuộc Tây Ninh)",
       "technologies": [
@@ -32,8 +32,8 @@ window.VNITS_PROJECTS = [
       "photoNote": ""
     },
     "en": {
-      "title": "NewLandVJ Long An",
-      "category": "IT Infrastructure & Camera",
+      "title": "Trời má Long an",
+      "category": "Hạ tầng IT & Camera An sờ ninh",
       "description": "Design and installation of IT infrastructure for NewLandVJ’s warehouse and factory, serving ambient, chilled and frozen storage and office areas. Scope includes cabling, server rooms, racks, LAN, Wi-Fi, CCTV, VoIP and operational support.",
       "location": "Long An (now Tay Ninh)",
       "technologies": [
