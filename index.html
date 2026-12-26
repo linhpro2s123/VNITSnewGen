@@ -1,7 +1,24 @@
 <!doctype html>
 <html lang="vi"><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; object-src &#x27;none&#x27;; img-src &#x27;self&#x27; data:; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; font-src &#x27;self&#x27;; connect-src &#x27;none&#x27;; form-action mailto:; media-src &#x27;none&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; script-src-attr &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-8EPsKycYVRp7bqT58LCOSPjOU1VmrDZPBctCk0U81fo=&#x27; &#x27;sha256-YVLrR///K3hmkwn0quQcDTwVV1NoVNbigTtFqZaBFlM=&#x27; &#x27;sha256-DxbXFkc77zlluS/reVRuTOrTT38ZisO92/OifL1nvIo=&#x27; &#x27;sha256-BeezYPjKZvzPDOhajqr/cXZt5rMYKkEfT71AsWHYz7Y=&#x27; &#x27;sha256-EhXQGTuZku+y8M7BgQqhWD0F3wnKFl0xGYvCLqa9pqA=&#x27; &#x27;sha256-OEYE8nH/F0hTG0l4CNW2DBPWnWuBkZGlY8vPNcyaF6E=&#x27; &#x27;sha256-o6SOlFAbEZ76ezrgUBRr+KkZXbLhXiLU9Gyotew6OxU=&#x27; &#x27;sha256-/w5vNDyVvFK7etWBcFGyangVskAG7UrElczvbR1E8kY=&#x27; &#x27;sha256-PPHoSSh86fxewqGFvaFSjPFGskv+r8SGVviVVls9pHA=&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; object-src &#x27;none&#x27;; img-src &#x27;self&#x27; data:; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; font-src &#x27;self&#x27;; connect-src &#x27;none&#x27;; form-action mailto:; media-src &#x27;none&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; script-src-attr &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-8EPsKycYVRp7bqT58LCOSPjOU1VmrDZPBctCk0U81fo=&#x27; &#x27;sha256-YVLrR///K3hmkwn0quQcDTwVV1NoVNbigTtFqZaBFlM=&#x27; &#x27;sha256-DxbXFkc77zlluS/reVRuTOrTT38ZisO92/OifL1nvIo=&#x27; &#x27;sha256-BeezYPjKZvzPDOhajqr/cXZt5rMYKkEfT71AsWHYz7Y=&#x27; &#x27;sha256-EhXQGTuZku+y8M7BgQqhWD0F3wnKFl0xGYvCLqa9pqA=&#x27; &#x27;sha256-OEYE8nH/F0hTG0l4CNW2DBPWnWuBkZGlY8vPNcyaF6E=&#x27; &#x27;sha256-o6SOlFAbEZ76ezrgUBRr+KkZXbLhXiLU9Gyotew6OxU=&#x27; &#x27;sha256-/w5vNDyVvFK7etWBcFGyangVskAG7UrElczvbR1E8kY=&#x27; &#x27;sha256-PPHoSSh86fxewqGFvaFSjPFGskv+r8SGVviVVls9pHA=&#x27; &#x27;sha256-PvQxFGhoFzA6HHiAErU/S9IoAadpZz1xcGHauOROuhM=&#x27;">
+<script id="vnits-clean-url">(function(){
+  function cleanChatGPTSource(){
+    if(!window.location.search)return;
+    const url=new URL(window.location.href);
+    const parts=url.search.slice(1).split('&');
+    const kept=parts.filter(function(part){
+      const value=new URLSearchParams(part).get('utm_source');
+      return value===null||value.toLowerCase()!=='chatgpt.com';
+    });
+    if(kept.length===parts.length)return;
+    url.search=kept.join('&');
+    window.history.replaceState(window.history.state,'',url.href);
+  }
+  cleanChatGPTSource();
+  window.addEventListener('pageshow',cleanChatGPTSource);
+  window.addEventListener('popstate',cleanChatGPTSource);
+})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>VNITS | Giải pháp công nghệ thông tin cho doanh nghiệp</title>
 <meta name="description" content="VNITS tư vấn, thiết kế, triển khai và bảo trì hạ tầng CNTT, mạng, máy chủ, an ninh mạng, camera AI và hệ thống tự động hóa cho doanh nghiệp Việt Nam.">
