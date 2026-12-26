@@ -1,9 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id), clone=x=>JSON.parse(JSON.stringify(x));
-const original=clone(window.VNITS_PROJECTS||[]), key='vnits-project-admin-v2';
-const signature=JSON.stringify(original).length+':'+original.map(x=>x.id+':'+x.vi.title).join('|');
-let data=clone(original), selected=null, dirty=false;
-try{const save=JSON.parse(localStorage.getItem(key)||'null');if(save?.signature===signature&&Array.isArray(save.data)){data=save.data;dirty=true}}catch{}
+let original=[], data=[], revision=null, selected=null, dirty=false, busy=false;
 const fields=[['title','Tên dự án',false],['category','Danh mục',false],['location','Địa điểm',false],['description','Mô tả ngắn',true],['technologies','Công nghệ chính (mỗi dòng một tag)',true],['scope','Hạng mục chính (mỗi dòng một mục)',true]];
 function status(t){$('status').textContent=t}
 const validImg=v=>typeof v==='string'&&(/^(?:\.\/)?assets\/[a-zA-Z0-9_./-]+\.(?:webp|png|jpe?g|gif)$/i.test(v)&&!v.includes('..')||/^data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(v));
@@ -24,15 +21,17 @@ $('photo').onchange=async()=>{const x=entry(),f=$('photo').files[0];if(!x||!f)re
 // Reuse accurate existing translations by field and project. Never retain a stale
 // translation for edited Vietnamese text. A browser-local translator is optional.
 const dictionary=new Map();
+function rebuildDictionary(){dictionary.clear();
 for(const x of original)for(const [k] of fields){
  const a=x.vi[k],b=x.en[k];
  if(Array.isArray(a)){a.forEach((v,i)=>{if(v&&b?.[i])dictionary.set(k+'\u0000'+v,b[i])})}
  else if(a&&b)dictionary.set(k+'\u0000'+a,b);
 }
+}
 let preparing=false;
 async function serialize(){
  if(preparing)throw Error('Đang chuẩn bị dữ liệu, vui lòng chờ.');
- preparing=true;for(const id of ['download','copy'])$(id).disabled=true;
+ preparing=true;
  try{
  const snapshot=clone(data),seen=new Set(),untranslated=[];
  for(const x of snapshot){
@@ -68,13 +67,38 @@ async function serialize(){
  }
  const t='window.VNITS_PROJECTS = '+JSON.stringify(snapshot,null,2).replace(/</g,'\\u003c')+';\n';
  if(new Blob([t]).size>20e6)throw Error('File vượt 20 MB, hãy giảm kích thước ảnh.');
- return {t,pending};
- }finally{preparing=false;for(const id of ['download','copy'])$(id).disabled=false}
+ return {t,pending,snapshot};
+ }finally{preparing=false}
 }
 const translationNotice=n=>n?' '+n+' trường mới chưa dịch được trên trình duyệt này; bản EN sẽ hiển thị tiếng Việt cho các trường đó.':' Nội dung tiếng Anh đã được giữ lại hoặc tự dịch.';
-$('save').onclick=()=>{try{localStorage.setItem(key,JSON.stringify({signature,data}));dirty=false;status('Đã lưu bản nháp trên trình duyệt. Chưa công bố.')}catch{status('Bộ nhớ trình duyệt đã đầy. Hãy xuất file dữ liệu để giữ bản nháp.')}};
-$('reset').onclick=()=>{if(!confirm('Bỏ bản nháp và khôi phục dữ liệu đang công khai?'))return;data=clone(original);selected=data[0]?.id||null;localStorage.removeItem(key);dirty=false;render();status('Đã tải lại dữ liệu công khai.')};
-$('download').onclick=async()=>{try{const {t,pending}=await serialize(),a=node('a'),url=URL.createObjectURL(new Blob([t],{type:'text/javascript'}));a.href=url;a.download='projects-data.js';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);status('Đã xuất file. Upload đè projects-data.js trên GitHub và commit để công bố.'+translationNotice(pending))}catch(e){status(e.message)}};
-$('copy').onclick=async()=>{try{const {t,pending}=await serialize();await navigator.clipboard.writeText(t);status('Đã sao chép. Mở GitHub, thay toàn bộ nội dung file rồi Commit changes.'+translationNotice(pending))}catch(e){status('Không sao chép được: '+e.message+' — hãy dùng Xuất file dữ liệu.')}};
+function lock(value){
+ busy=value;document.querySelector('.layout').inert=value||revision===null;
+ for(const id of ['add','save','download'])$(id).disabled=value||revision===null;
+ $('reset').disabled=value;
+}
+async function request(method='GET',payload){
+ const r=await fetch('api/admin/projects',{method,credentials:'same-origin',cache:'no-store',...(payload?{headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}:{})});
+ let result;try{result=await r.json()}catch{throw Error('Không kết nối được CMS. Hãy đăng nhập Cloudflare Access.')}
+ if(!r.ok)throw Error(result.error||('Lỗi '+r.status));return result;
+}
+function apply(result){
+ revision=result.revision;original=clone(result.projects);data=clone(original);rebuildDictionary();
+ if(!data.some(x=>x.id===selected))selected=data[0]?.id||null;
+ dirty=false;render();
+}
+async function load(){
+ if(busy)return;if(dirty&&!confirm('Bỏ thay đổi chưa lưu và tải lại?'))return;
+ lock(true);status('Đang tải dữ liệu CMS...');
+ try{apply(await request());status('Đã tải '+data.length+' dự án · phiên bản '+revision);}
+ catch(e){status(e.message)}finally{lock(false)}
+}
+$('save').onclick=async()=>{
+ if(busy||revision===null)return;lock(true);status('Đang lưu dữ liệu...');
+ try{const {snapshot,pending}=await serialize();const result=await request('PUT',{revision,projects:snapshot});
+ apply(result);status('Đã công bố '+data.length+' dự án · phiên bản '+revision+'.'+translationNotice(pending))}
+ catch(e){status('Chưa lưu: '+e.message)}finally{lock(false)}
+};
+$('reset').onclick=load;
+$('download').onclick=async()=>{if(busy)return;lock(true);try{const {t,pending}=await serialize(),a=node('a'),url=URL.createObjectURL(new Blob([t],{type:'text/javascript'}));a.href=url;a.download='projects-data.js';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);status('Đã xuất bản sao dữ liệu.'+translationNotice(pending))}catch(e){status(e.message)}finally{lock(false)}};
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
-selected=data[0]?.id||null;render();if(dirty)status('Đã khôi phục bản nháp lưu trên máy.');
+load();
