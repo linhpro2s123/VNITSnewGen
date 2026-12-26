@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi"><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; object-src &#x27;none&#x27;; img-src &#x27;self&#x27; data:; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; font-src &#x27;self&#x27;; connect-src &#x27;none&#x27;; form-action mailto:; media-src &#x27;none&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; script-src-attr &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-8EPsKycYVRp7bqT58LCOSPjOU1VmrDZPBctCk0U81fo=&#x27; &#x27;sha256-YVLrR///K3hmkwn0quQcDTwVV1NoVNbigTtFqZaBFlM=&#x27; &#x27;sha256-belLl6fsyURXONtiyqeIh5ULzK4akfY3d+H5PsW0C3Q=&#x27; &#x27;sha256-BeezYPjKZvzPDOhajqr/cXZt5rMYKkEfT71AsWHYz7Y=&#x27; &#x27;sha256-EhXQGTuZku+y8M7BgQqhWD0F3wnKFl0xGYvCLqa9pqA=&#x27; &#x27;sha256-OEYE8nH/F0hTG0l4CNW2DBPWnWuBkZGlY8vPNcyaF6E=&#x27; &#x27;sha256-o6SOlFAbEZ76ezrgUBRr+KkZXbLhXiLU9Gyotew6OxU=&#x27; &#x27;sha256-/w5vNDyVvFK7etWBcFGyangVskAG7UrElczvbR1E8kY=&#x27; &#x27;sha256-PPHoSSh86fxewqGFvaFSjPFGskv+r8SGVviVVls9pHA=&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; object-src &#x27;none&#x27;; img-src &#x27;self&#x27; data:; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; font-src &#x27;self&#x27;; connect-src &#x27;none&#x27;; form-action mailto:; media-src &#x27;none&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; script-src-attr &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-8EPsKycYVRp7bqT58LCOSPjOU1VmrDZPBctCk0U81fo=&#x27; &#x27;sha256-YVLrR///K3hmkwn0quQcDTwVV1NoVNbigTtFqZaBFlM=&#x27; &#x27;sha256-DxbXFkc77zlluS/reVRuTOrTT38ZisO92/OifL1nvIo=&#x27; &#x27;sha256-BeezYPjKZvzPDOhajqr/cXZt5rMYKkEfT71AsWHYz7Y=&#x27; &#x27;sha256-EhXQGTuZku+y8M7BgQqhWD0F3wnKFl0xGYvCLqa9pqA=&#x27; &#x27;sha256-OEYE8nH/F0hTG0l4CNW2DBPWnWuBkZGlY8vPNcyaF6E=&#x27; &#x27;sha256-o6SOlFAbEZ76ezrgUBRr+KkZXbLhXiLU9Gyotew6OxU=&#x27; &#x27;sha256-/w5vNDyVvFK7etWBcFGyangVskAG7UrElczvbR1E8kY=&#x27; &#x27;sha256-PPHoSSh86fxewqGFvaFSjPFGskv+r8SGVviVVls9pHA=&#x27;">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>VNITS | Giải pháp công nghệ thông tin cho doanh nghiệp</title>
 <meta name="description" content="VNITS tư vấn, thiết kế, triển khai và bảo trì hạ tầng CNTT, mạng, máy chủ, an ninh mạng, camera AI và hệ thống tự động hóa cho doanh nghiệp Việt Nam.">
@@ -837,6 +837,31 @@ html{scroll-padding-top:var(--snap-nav);}
 #solution-editor .sd-editor-status{font-size:12px;color:#526a7b}
 @media(max-width:650px){.modal.solution-modal .dialog{width:100%;max-height:94dvh;border-radius:12px}.modal.solution-modal .dialog-body>#dialog-cat{padding-top:23px}#solution-detail .sd-columns{grid-template-columns:1fr}#solution-detail .sd-section{padding:14px}.modal.solution-modal #dialog-cta{margin-inline:16px}}
 </style>
+<style id="static-company-chapters">
+/* Only the five company-introduction chapters: no entry, hover-motion or transition animations. */
+#about.chapters > .chapter,
+#about.chapters > .chapter *,
+#about.chapters > .chapter::before,
+#about.chapters > .chapter::after,
+#about.chapters > .chapter *::before,
+#about.chapters > .chapter *::after {
+  animation:none!important;
+  transition:none!important;
+  scroll-behavior:auto!important;
+}
+#about.chapters > .chapter :is(.chapter-copy,.chapter-card) {
+  opacity:1!important;
+  transform:none!important;
+  translate:none!important;
+}
+#about.chapters > .chapter :is(.company-stat,.milestone,.purpose-card,.value-card,.company-service-card,.photo-tile) {
+  --rx:0deg!important;
+  --ry:0deg!important;
+  --lift:0px!important;
+  translate:none!important;
+  transform:none!important;
+}
+</style>
 </head><body>
 <header class="nav"><a class="brand" href="#story" aria-label="VNITS — Trang chủ"><img src="./assets/vnits-logo.webp" alt="VNITS" width="600" height="223" decoding="async" fetchpriority="high"><small>TECHNOLOGY<br>SOLUTIONS</small></a><nav class="links" aria-label="Điều hướng chính"><a href="#story">Trang chủ</a><a href="#about">Giới thiệu</a><a href="#services">Dịch vụ</a><a href="#partners">Đối tác</a><a href="#solutions">Giải pháp</a><a href="#projects">Dự án</a><a href="#resources">Kiến thức</a></nav><div class="actions"><a class="btn alt" href="https://hotro.giaiphaptinhoc.vn/" target="_blank" rel="noopener noreferrer">Hỗ trợ</a><a class="btn" href="#contact">Liên hệ tư vấn <span aria-hidden="true">↗</span></a><button class="menu" aria-label="Mở menu" aria-expanded="false">☰</button></div></header><nav class="mobile-nav" aria-label="Điều hướng di động"><a href="#story">Trang chủ</a><a href="#about">Giới thiệu</a><a href="#services">Dịch vụ</a><a href="#partners">Đối tác</a><a href="#solutions">Giải pháp</a><a href="#projects">Dự án</a><a href="#resources">Kiến thức</a><a href="https://hotro.giaiphaptinhoc.vn/" target="_blank" rel="noopener noreferrer">Hỗ trợ kỹ thuật</a><a href="#contact">Liên hệ tư vấn</a></nav>
 <main><section class="story" id="story"><div class="stage">
@@ -1335,7 +1360,6 @@ apply();vneIntro();D('.hero-copy h1').setAttribute('aria-label',words.join(' '))
 <script>
 (()=>{
 const $=(s,r=document)=>r.querySelector(s), el=(tag,cls,...kids)=>{const e=document.createElement(tag);e.className=cls;e.append(...kids.filter(Boolean));return e};
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 // Tiêu đề 2 màu như màn "Vững chắc từ bên trong" (giữ nguyên chữ người dùng đã sửa)
 function tone(h,first){const w=h.textContent.trim().split(/\s+/);if(w.length<=first)return;const span=el('span','',w.slice(first).join(' ')+'.');h.replaceChildren(w.slice(0,first).join(' '),document.createElement('br'),span)}
 const list=[
@@ -1374,11 +1398,10 @@ chapters.forEach((c,i)=>{$('.chapter-foot b',c).textContent='0'+(i+1)+' / 05 —
 // Five independently sized sections in normal document flow; no sticky chapter deck.
 story.after(wrap);
 wrap.replaceChildren(...chapters);
-let paintPending=0,lastScroll=scrollY,scrollDirection=1;
+let paintPending=0;
 function paint(){
  paintPending=0;
- const wasDark=window.chapterDark, y=scrollY;
- if(y!==lastScroll){scrollDirection=y>lastScroll?1:-1;lastScroll=y}
+ const wasDark=window.chapterDark;
  const h=nav.offsetHeight;
  window.chapterDark=chapters.some(c=>{const r=c.getBoundingClientRect();return r.top<=h+3&&r.bottom>h+3});
  if(wasDark!==window.chapterDark)queueFrame();
@@ -1386,46 +1409,7 @@ function paint(){
 function queuePaint(){if(!paintPending)paintPending=requestAnimationFrame(paint)}
 addEventListener('scroll',queuePaint,{passive:true});
 addEventListener('resize',queuePaint,{passive:true});
-const running=new Map(),targets=new Map();
-function cancelAll(){running.forEach(a=>a.cancel());running.clear()}
-function reveal(node){
- if(reduced.matches||document.body.classList.contains('vne-active')||typeof node.animate!=='function')return;
- running.get(node)?.cancel();
- const {delay,distance}=targets.get(node),dir=scrollDirection;
- const animation=node.animate([
-  {translate:'0 '+dir*distance+'px'},
-  {translate:'0 0'}
- ],{duration:380,delay:Math.min(delay,105),easing:'cubic-bezier(.22,.75,.25,1)',fill:'none'});
- running.set(node,animation);
- animation.onfinish=()=>{if(running.get(node)===animation)running.delete(node)};
-}
-chapters.forEach(c=>{
- const copy=$('.chapter-copy',c);
- [...copy.children].forEach((node,i)=>targets.set(node,{delay:Math.min(i*42,135),distance:14}));
- [...c.querySelectorAll('.company-stat,.milestone,.purpose-card,.value-card,.company-service-card,.photo-tile')].forEach((node,i)=>targets.set(node,{delay:Math.min(i*34,190)+60,distance:18}));
-});
-if('IntersectionObserver' in window){
- const seen=new Set(),observer=new IntersectionObserver(entries=>{
-  // Read current scroll direction before starting each entry animation.
-  paint();
-  entries.forEach(entry=>{
-   const node=entry.target;
-   if(entry.isIntersecting&&entry.intersectionRatio>0.08){
-    if(!seen.has(node)){seen.add(node);reveal(node)}
-   }else if(!entry.isIntersecting){
-    seen.delete(node);running.get(node)?.cancel();running.delete(node);
-   }
-  });
- },{rootMargin:'-45px 0px -24px 0px',threshold:[0,.09]});
- targets.forEach((_,node)=>observer.observe(node));
- reduced.addEventListener?.('change',cancelAll);
- new MutationObserver(()=>{if(document.body.classList.contains('vne-active'))cancelAll()}).observe(document.body,{attributes:true,attributeFilter:['class']});
-}
-const ITEMS='.company-stat,.milestone,.purpose-card,.value-card,.company-service-card';
-chapters.forEach(c=>c.querySelectorAll(ITEMS).forEach((n,i)=>{n.style.setProperty('--i',i);
- n.addEventListener('pointermove',e=>{if(reduced.matches||e.pointerType==='touch')return;const r=n.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-  n.style.setProperty('--mx',x*100+'%');n.style.setProperty('--my',y*100+'%');n.style.setProperty('--ry',(x-.5)*5+'deg');n.style.setProperty('--rx',(.5-y)*7+'deg')});
- n.addEventListener('pointerleave',()=>{n.style.setProperty('--rx','0deg');n.style.setProperty('--ry','0deg')})}));
+// These five company chapters remain static on scroll and pointer movement.
 queuePaint();
 if(['#about',...list.map(x=>x[0])].includes(location.hash)){
  addEventListener('load',()=>document.querySelector(location.hash)?.scrollIntoView({block:'start',behavior:'instant'}),{once:true});
