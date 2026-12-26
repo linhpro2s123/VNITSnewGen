@@ -6,7 +6,7 @@ import {onRequest as siteMiddleware} from '../functions/_middleware.js';
 import seed from './seed.json' with {type:'json'};
 const db=new DatabaseSync(':memory:');db.exec(readFileSync(new URL('./schema.sql',import.meta.url),'utf8'));
 const images=new Map();
-const primary='https://cms.example.com',official='https://giaiphaptinhoc.vn';
+const primary='https://vnits-website-cbt.pages.dev',official='https://giaiphaptinhoc.vn';
 const env={
  ACCESS_TEAM_DOMAIN:'https://vnits-test.cloudflareaccess.com',ACCESS_AUD:'test-audience',CMS_ADMIN_EMAILS:'admin@example.com',CMS_ADMIN_ORIGIN:primary+', '+official,
  PROJECTS_DB:{prepare(sql){return {
@@ -27,10 +27,12 @@ const token=h+'.'+p+'.'+sig;
 const req=(method='GET',payload,jwt=token,origin=primary,base=primary)=>new Request(base+'/api/admin/projects',{method,headers:{'Cf-Access-Jwt-Assertion':jwt,'Content-Type':'application/json','Origin':origin},...(payload?{body:JSON.stringify(payload)}:{})});
 assert.equal((await adminData(req('GET',null,''),env,fetcher)).status,403);
 assert.equal((await adminData(req('GET',null,token.slice(0,-8)+'AAAAAAAA'),env,fetcher)).status,403);
-assert.equal((await adminData(req('GET',null,token,official,'https://evil.example.com'),env,fetcher)).status,403);
+assert.equal((await adminData(req('GET',null,token,official,'https://evil.example.com'),env,fetcher)).status,404);
 const loaded=await (await adminData(req(),env,fetcher)).json();
 assert.equal(loaded.revision,1);assert.equal(loaded.projects.length,28);assert.deepEqual(loaded.projects,seed);
-assert.deepEqual(await (await adminData(req('GET',null,token,official,official),env,fetcher)).json(),loaded);
+assert.equal((await adminData(req('GET',null,token,official,official),env,fetcher)).status,404);
+assert.equal((await adminData(req('GET',null,'',official,official),env,fetcher)).status,404);
+assert.equal((await adminData(req('PUT',{revision:1,projects:[]},token,official,official),env,fetcher)).status,404);
 const projects=structuredClone(loaded.projects);projects[0].vi.title+=' Test';
 const payload={revision:1,projects};
 assert.equal((await adminData(req('PUT',payload,token,official),env,fetcher)).status,403);
@@ -61,4 +63,17 @@ assert.equal(www.status,301);assert.equal(www.headers.get('location'),'https://g
 for(const host of ['https://giaiphaptinhoc.vn/projects?page=2','https://vnits-website-cbt.pages.dev/projects']){
  const passed=await siteMiddleware({request:new Request(host),next});assert.equal(passed.status,200);assert.equal(await passed.text(),'site');
 }
-console.log('PASS: all 28, exact initial data, JWT, multiple admin origins, origin, stale revision, save/reload, history, R2 upload/read, restore original image, empty list, www redirect');
+for(const host of [official,'https://www.giaiphaptinhoc.vn','https://preview.vnits-website-cbt.pages.dev','https://evil.example.com']){
+ for(const path of ['/admin','/admin/','/admin.html','/admin.js','/admin?utm_source=chatgpt.com','/api/admin','/api/admin/projects','/%61dmin','/API/ADMIN/projects','//admin','/api%2fadmin%2fprojects','/a%2f..%2fadmin']){
+  const blocked=await siteMiddleware({request:new Request(host+path),next:()=>{throw Error('blocked path reached next')}});
+  assert.equal(blocked.status,404,host+path);assert.equal(blocked.headers.get('location'),null);assert.equal(blocked.headers.get('cache-control'),'no-store');
+ }
+}
+for(const path of ['/admin','/admin.html','/api/admin/projects','/admin.js']){
+ const allowed=await siteMiddleware({request:new Request(primary+path),next});
+ assert.equal(allowed.status,200);assert.equal(allowed.headers.get('x-robots-tag'),'noindex, nofollow');
+}
+for(const path of ['/','/api/project-data','/assets/cms-media/test.png','/robots.txt','/sitemap.xml']){
+ const allowed=await siteMiddleware({request:new Request(official+path),next});assert.equal(allowed.status,200);
+}
+console.log('PASS: 28 exact projects, JWT, single admin hostname, public and preview admin denial, origin, conflicts, save/reload, history, R2, restore image, www redirect');

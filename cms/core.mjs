@@ -1,3 +1,4 @@
+import { ADMIN_ORIGIN } from './admin-host.mjs';
 import seed from './seed.json' with {type:'json'};
 const fields=['title','category','location','description','photoNote'];
 const lists=['technologies','scope'];
@@ -63,8 +64,9 @@ export async function publicData(env){
  return new Response(script,{headers:{'Content-Type':'application/javascript; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 }
 export async function adminData(request,env,fetcher=fetch){
- if(!await authenticate(request,env,fetcher))return error('Không có quyền truy cập CMS. Hãy đăng nhập Cloudflare Access.',403);
  const origin=new URL(request.url).origin;
+ if(origin!==ADMIN_ORIGIN)return error('Không tìm thấy.',404);
+ if(!await authenticate(request,env,fetcher))return error('Không có quyền truy cập CMS. Hãy đăng nhập Cloudflare Access.',403);
  const adminOrigins=String(env.CMS_ADMIN_ORIGIN||'').split(',').map(x=>x.trim().replace(/\/$/,'')).filter(Boolean);
  if(!adminOrigins.length||!adminOrigins.includes(origin))return error('Tên miền quản trị chưa được cấu hình.',403);
  if(!env.PROJECTS_DB||!env.PROJECT_IMAGES)return error('CMS chưa kết nối D1/R2.',503);
