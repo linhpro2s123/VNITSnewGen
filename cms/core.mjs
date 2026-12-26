@@ -65,7 +65,8 @@ export async function publicData(env){
 export async function adminData(request,env,fetcher=fetch){
  if(!await authenticate(request,env,fetcher))return error('Không có quyền truy cập CMS. Hãy đăng nhập Cloudflare Access.',403);
  const origin=new URL(request.url).origin;
- if(!env.CMS_ADMIN_ORIGIN||env.CMS_ADMIN_ORIGIN!==origin)return error('Tên miền quản trị chưa được cấu hình.',403);
+ const adminOrigins=String(env.CMS_ADMIN_ORIGIN||'').split(',').map(x=>x.trim().replace(/\/$/,'')).filter(Boolean);
+ if(!adminOrigins.length||!adminOrigins.includes(origin))return error('Tên miền quản trị chưa được cấu hình.',403);
  if(!env.PROJECTS_DB||!env.PROJECT_IMAGES)return error('CMS chưa kết nối D1/R2.',503);
  if(!['GET','PUT'].includes(request.method))return error('Không hỗ trợ phương thức.',405);
  try{
@@ -77,14 +78,15 @@ export async function adminData(request,env,fetcher=fetch){
   let body,projects;
   try{body=await readBody(request);if(!Number.isSafeInteger(body.revision)||body.revision<1)throw Error('Phiên bản không hợp lệ.');projects=validate(body.projects)}catch(e){return error(e.message)}
   const old=await row(env);if(!old||old.revision!==body.revision)return error('Dữ liệu đã thay đổi. Hãy xuất bản sao rồi tải lại.',409);
-  const existing=new Set(JSON.parse(old.payload).map(p=>p.image));
+  const existing=new Set([...JSON.parse(old.payload).map(p=>p.image),...seed.map(p=>p.image)]);
   try{for(const p of projects){
    if(p.image&&pathOk(p.image)&&!mediaPattern.test(p.image)&&!existing.has(p.image))throw Error('Chỉ sử dụng ảnh đã có hoặc tải ảnh mới.');
    p.image=await uploadImage(p.image,env);
   }}catch(e){return error(e.message)}
   const payload=JSON.stringify(projects);if(new TextEncoder().encode(payload).length>900000)return error('Dữ liệu vượt dung lượng cho phép.');
   const saved=await env.PROJECTS_DB.prepare('UPDATE cms_projects SET revision=revision+1,payload=?,updated_at=? WHERE id=1 AND revision=?').bind(payload,new Date().toISOString(),body.revision).run();
-  if(saved.meta.changes!==1)return error('Dữ liệu đã thay đổi. Hãy xuất bản sao rồi tải lại.',409);
+  // D1 meta.changes also counts rows inserted by the BEFORE UPDATE history trigger, so it can be >1 for one save.
+  if(!(saved.meta.changes>=1))return error('Dữ liệu đã thay đổi. Hãy xuất bản sao rồi tải lại.',409);
   return json({revision:body.revision+1,projects});
  }catch(e){console.error('CMS storage error',e.message);return error('Không thể kết nối hoặc lưu dữ liệu CMS.',503)}
 }
