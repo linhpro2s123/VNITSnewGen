@@ -1792,7 +1792,9 @@ main>:is(.section,.contact)>.wrap{margin-block:0;min-width:0}
 .section-head>*{min-width:0}
 #resources .faq-layout{gap:var(--vnits-section-gap);align-items:start;margin-bottom:0}
 /* Headings may wrap immediately on resize/language change. */
-#solutions .section-head h2,#resources h2,#contact .lead>h2,.footer h3[data-footer="company"]{white-space:normal!important;overflow-wrap:break-word}
+#solutions .section-head h2,.footer h3[data-footer="company"]{white-space:normal!important;overflow-wrap:break-word}
+/* FAQ and contact: let the existing responsive fit routine keep one line, with readable wrap fallback on very small screens. */
+#resources h2,#contact .lead>h2{white-space:nowrap;text-wrap:wrap;overflow-wrap:normal}
 #resources .faq-layout p{margin-block:10px}
 #resources .faqs details{padding-block:12px}
 #solutions .solution-list{gap:12px}
