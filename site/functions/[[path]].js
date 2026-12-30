@@ -1,4 +1,4 @@
-import {BRANDS,home,assets,readApproved,escapeHtml as h} from './_shared/catalog.mjs';
+import {BRANDS,home,assets,readApproved,CatalogError,escapeHtml as h} from './_shared/catalog.mjs';
 const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https:; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"};
 const reply=(body,status=200,type='text/html; charset=utf-8')=>new Response(body,{status,headers:{...headers,'Content-Type':type}});
 const brandLink=(b,active='')=>`<a class="brand-choice${active===b.slug?' selected':''}" href="/hang/${b.slug}"${active===b.slug?' aria-current="page"':''}><img src="${assets+b.logo}" alt="" width="136" height="42"><span>${h(b.name)}</span></a>`;
@@ -13,8 +13,8 @@ export async function onRequest({request,env,next}){
  if(!['GET','HEAD'].includes(request.method))return reply('Method not allowed',405,'text/plain; charset=utf-8');
  const api=path==='/api/products';const health=path==='/healthz';const slug=api?url.searchParams.get('hang')||'':path.startsWith('/hang/')?path.slice(6):'';const brand=slug?BRANDS.find(b=>b.slug===slug):null;
  if((slug&&!brand)||(!api&&!health&&path!=='/'&&!slug))return reply('Không tìm thấy trang',404,'text/plain; charset=utf-8');
- let items=[],failed=false;
- try{const all=await readApproved(env);items=brand?all.filter(p=>p.slug===brand.slug):all;}catch{failed=true;}
- if(api||health){const body=health?{ok:!failed}:{ok:!failed,products:items};return reply(JSON.stringify(body),failed?503:200,'application/json; charset=utf-8');}
+ let items=[],failed=false,reason='';
+ try{const all=await readApproved(env);items=brand?all.filter(p=>p.slug===brand.slug):all;}catch(e){failed=true;reason=e instanceof CatalogError?e.code:'connection_failed';}
+ if(api||health){const body=health?{ok:!failed,...(failed?{reason}:{})}:{ok:!failed,products:items};return reply(JSON.stringify(body),failed?503:200,'application/json; charset=utf-8');}
  return reply(layout(brand,items,failed));
 }
