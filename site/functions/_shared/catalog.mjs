@@ -32,18 +32,19 @@ export function selectApproved(values){
  }
  return [...records].filter(([id,p])=>p&&!conflicts.has(id)).map(([,p])=>p).sort((a,b)=>a.brand.localeCompare(b.brand,'vi')||a.name.localeCompare(b.name,'vi',{numeric:true}));
 }
+export class CatalogError extends Error { constructor(code){super(code);this.code=code;} }
 const enc=new TextEncoder();
 const b64u=(v)=>{let a=typeof v==='string'?enc.encode(v):new Uint8Array(v);let out='';for(let i=0;i<a.length;i++)out+=String.fromCharCode(a[i]);return btoa(out).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 export async function googleAuth(secret,fetcher=fetch){
- if(!secret)throw Error('Sheets auth missing');
- const sa=JSON.parse(secret); if(sa.type!=='service_account'||!sa.client_email||!sa.private_key)throw Error('Invalid service account');
+ if(!secret)throw new CatalogError('secret_missing');
+ let sa;try{sa=JSON.parse(secret)}catch{throw new CatalogError('secret_not_json')}
+ if(!sa||sa.type!=='service_account'||typeof sa.client_email!=='string'||typeof sa.private_key!=='string')throw new CatalogError('secret_not_service_account');
  const now=Math.floor(Date.now()/1000);
  const jwt=b64u(JSON.stringify({alg:'RS256',typ:'JWT',...(sa.private_key_id?{kid:sa.private_key_id}:{})}))+'.'+b64u(JSON.stringify({iss:sa.client_email,scope:'https://www.googleapis.com/auth/spreadsheets.readonly',aud:'https://oauth2.googleapis.com/token',iat:now,exp:now+3600}));
  const pem=sa.private_key.replace(/-----BEGIN PRIVATE KEY-----|-----END PRIVATE KEY-----|\s/g,'');
- const key=await crypto.subtle.importKey('pkcs8',Uint8Array.from(atob(pem),c=>c.charCodeAt(0)),{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['sign']);
- const signature=await crypto.subtle.sign('RSASSA-PKCS1-v1_5',key,enc.encode(jwt));
+ let signature;try{const key=await crypto.subtle.importKey('pkcs8',Uint8Array.from(atob(pem),c=>c.charCodeAt(0)),{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['sign']);signature=await crypto.subtle.sign('RSASSA-PKCS1-v1_5',key,enc.encode(jwt));}catch{throw new CatalogError('secret_key_invalid')}
  const r=await fetcher('https://oauth2.googleapis.com/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({grant_type:'urn:ietf:params:oauth:grant-type:jwt-bearer',assertion:jwt+'.'+b64u(signature)})});
- if(!r.ok)throw Error('Google OAuth unavailable'); const d=await r.json(); if(!d.access_token)throw Error('Google OAuth response invalid');return {token:d.access_token,validUntil:Date.now()+Math.max(30,(Number(d.expires_in)||3600)-120)*1000};
+ if(!r.ok)throw new CatalogError('oauth_http_'+r.status); const d=await r.json(); if(!d.access_token)throw Error('Google OAuth response invalid');return {token:d.access_token,validUntil:Date.now()+Math.max(30,(Number(d.expires_in)||3600)-120)*1000};
 }
 let tokenCache,tokenPromise;
 async function accessToken(secret){
@@ -52,13 +53,13 @@ async function accessToken(secret){
 }
 let memo,pending;
 export async function readApproved(env){
- if(!env.SHEETS_SERVICE_ACCOUNT)throw Error('Sheets auth missing');
+ if(!env.SHEETS_SERVICE_ACCOUNT)throw new CatalogError('secret_missing');
  if(memo&&memo.until>Date.now())return memo.data;
  if(!pending)pending=(async()=>{
   const token=await accessToken(env.SHEETS_SERVICE_ACCOUNT);
   const r=await fetch('https://sheets.googleapis.com/v4/spreadsheets/'+sourceId+'/values/'+encodeURIComponent('SanPham!A:H')+'?valueRenderOption=UNFORMATTED_VALUE',{headers:{Authorization:'Bearer '+token}});
-  if(!r.ok){if(r.status===401)tokenCache=null;throw Error('Google Sheets unavailable');}
-  const data=selectApproved((await r.json()).values);
+  if(!r.ok){if(r.status===401)tokenCache=null;throw new CatalogError('sheets_http_'+r.status);}
+  let data;try{data=selectApproved((await r.json()).values)}catch{throw new CatalogError('sheet_schema_invalid')}
   memo={data,until:Date.now()+15000};return data;
  })().finally(()=>{pending=null});
  return pending;
