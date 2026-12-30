@@ -22,5 +22,17 @@ export async function onRequest(context) {
   url.port = '';
   return Response.redirect(url.toString(), 301);
  }
- return context.next();
+ const res = await context.next();
+ if (!['/', '/index', '/index.html'].includes(url.pathname) || !res.headers.get('content-type')?.includes('text/html') || !context.env.PRODUCTS) return res;
+ try {
+   const products = await context.env.PRODUCTS.get('catalog','json');
+   if (!Array.isArray(products) || !products.length) return res;
+   return new HTMLRewriter()
+     .on('.links a[href="#partners"], .mobile-nav a[href="#partners"]', {
+       element(e) { e.after('<a href="/san-pham" class="vn-products">Sản phẩm</a>', {html:true}); }
+     })
+     .on('head',{element(e){e.append('<style>.nav .links{gap:clamp(8px,1.2vw,22px)!important}.vn-products{white-space:nowrap}html[lang=en] a.vn-products{font-size:0!important}html[lang=en] a.vn-products:after{content:"Products";font-size:16px}</style>',{html:true})}})
+     .transform(res);
+ } catch {return res;}
 }
+
