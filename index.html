@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi"><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; object-src &#x27;none&#x27;; img-src &#x27;self&#x27; data:; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; font-src &#x27;self&#x27;; connect-src &#x27;none&#x27;; form-action mailto:; media-src &#x27;none&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; script-src-attr &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-h+TAMOmfefE5lrsp01vgeq8rEY+VBKkTiQxEBXTgfcQ=&#x27; &#x27;sha256-YVLrR///K3hmkwn0quQcDTwVV1NoVNbigTtFqZaBFlM=&#x27; &#x27;sha256-DxbXFkc77zlluS/reVRuTOrTT38ZisO92/OifL1nvIo=&#x27; &#x27;sha256-BeezYPjKZvzPDOhajqr/cXZt5rMYKkEfT71AsWHYz7Y=&#x27; &#x27;sha256-EhXQGTuZku+y8M7BgQqhWD0F3wnKFl0xGYvCLqa9pqA=&#x27; &#x27;sha256-OEYE8nH/F0hTG0l4CNW2DBPWnWuBkZGlY8vPNcyaF6E=&#x27; &#x27;sha256-o6SOlFAbEZ76ezrgUBRr+KkZXbLhXiLU9Gyotew6OxU=&#x27; &#x27;sha256-/w5vNDyVvFK7etWBcFGyangVskAG7UrElczvbR1E8kY=&#x27; &#x27;sha256-PPHoSSh86fxewqGFvaFSjPFGskv+r8SGVviVVls9pHA=&#x27; &#x27;sha256-PvQxFGhoFzA6HHiAErU/S9IoAadpZz1xcGHauOROuhM=&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; object-src &#x27;none&#x27;; img-src &#x27;self&#x27; data:; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; font-src &#x27;self&#x27;; connect-src &#x27;none&#x27;; form-action mailto:; media-src &#x27;none&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; script-src-attr &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-h+TAMOmfefE5lrsp01vgeq8rEY+VBKkTiQxEBXTgfcQ=&#x27; &#x27;sha256-p+h4OPPRMe7mgGNcDLXLtrMvO7lLiY4tzRMybGoxudc=&#x27; &#x27;sha256-DxbXFkc77zlluS/reVRuTOrTT38ZisO92/OifL1nvIo=&#x27; &#x27;sha256-BeezYPjKZvzPDOhajqr/cXZt5rMYKkEfT71AsWHYz7Y=&#x27; &#x27;sha256-EhXQGTuZku+y8M7BgQqhWD0F3wnKFl0xGYvCLqa9pqA=&#x27; &#x27;sha256-OEYE8nH/F0hTG0l4CNW2DBPWnWuBkZGlY8vPNcyaF6E=&#x27; &#x27;sha256-o6SOlFAbEZ76ezrgUBRr+KkZXbLhXiLU9Gyotew6OxU=&#x27; &#x27;sha256-/w5vNDyVvFK7etWBcFGyangVskAG7UrElczvbR1E8kY=&#x27; &#x27;sha256-PPHoSSh86fxewqGFvaFSjPFGskv+r8SGVviVVls9pHA=&#x27; &#x27;sha256-PvQxFGhoFzA6HHiAErU/S9IoAadpZz1xcGHauOROuhM=&#x27;">
 <script id="vnits-clean-url">(function(){
   function cleanChatGPTSource(){
     if(!window.location.search)return;
@@ -1477,6 +1477,7 @@ const catalogLanes=[];
 const partnerCategories=['Bảo mật & tường lửa','Mạng & Wi-Fi','Máy chủ & hạ tầng','Mạng & thiết bị truyền dẫn','Mạng & Wi-Fi','NAS & lưu trữ','Máy chủ & thiết bị CNTT','Bảo mật & an ninh mạng','Nguồn & trung tâm dữ liệu','Thiết bị ngoại vi'];
 function cloneCatalog(node){
  const c=node.cloneNode(true);c.classList.add('catalog-clone');c.setAttribute('aria-hidden','true');c.inert=true;
+ if(c.querySelector('a.catalog-brand')||c.matches('a.catalog-brand')){c.inert=false;A('a',c).forEach(a=>a.tabIndex=-1);if(c.matches('a.catalog-brand'))c.tabIndex=-1;}
  A('[data-vne-key]',c).forEach(e=>delete e.dataset.vneKey);return c
 }
 function refreshCatalogCopies(){
@@ -1507,7 +1508,8 @@ function newLane(host,cards,reverse=false){
  catalogLanes.push({track,cycle,original,windowEl});
 }
 function catalogCard(entry){
- const card=document.createElement('article');card.className='catalog-card '+(entry.kind==='customer'?'catalog-photo':'catalog-brand');
+ const card=document.createElement(entry.kind==='technology'?'a':'article');card.className='catalog-card '+(entry.kind==='customer'?'catalog-photo':'catalog-brand');
+ if(entry.kind==='technology'){card.href='https://sanpham.giaiphaptinhoc.vn/hang/'+encodeURIComponent(entry.id);card.setAttribute('aria-label','Xem sản phẩm '+entry.name);}
  const visual=document.createElement('div');visual.className='catalog-visual';
  const img=document.createElement('img');img.alt=entry.name;img.decoding='async';img.loading='lazy';img.src=entry.logo||transparentPixel;
  if(entry.kind==='customer'&&entry.logo)card.dataset.defaultPhoto=entry.logo;
@@ -1825,6 +1827,7 @@ main>:is(.section,.contact)>.wrap{margin-block:0;min-width:0}
 #about>.chapter.chapter.chapter .purpose-card li{padding-block:6px}
 #about>.chapter .chapter-foot{left:var(--vnits-page-gutter);right:var(--vnits-page-gutter);bottom:12px}
 .technology-catalog .catalog-rows{margin-inline:calc(50% - 50vw);width:100vw}
+.technology-catalog a.catalog-brand{color:inherit;text-decoration:none;cursor:pointer;transition:border-color .2s,box-shadow .2s}.technology-catalog a.catalog-brand:hover,.technology-catalog a.catalog-brand:focus-visible{border-color:#619abf;box-shadow:0 3px 12px #174b6b24;outline:none}.technology-catalog a.catalog-brand:focus-visible{outline:2px solid #246b9d;outline-offset:-3px}
 .technology-catalog .catalog-toolbar{margin-bottom:8px}
 .technology-catalog .note{margin-top:10px}
 #contact .lead{width:min(1380px,calc(100% - var(--vnits-page-gutter) * 2));margin-block:0}
