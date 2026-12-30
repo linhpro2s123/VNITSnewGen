@@ -1,0 +1,14 @@
+const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+export async function onRequestGet({request,env}) {
+ const args = new URL(request.url).searchParams;
+ const brand = args.get('hang') || '', q = (args.get('q') || '').trim().slice(0,100);
+ const data = await env.PRODUCTS?.get('catalog','json') || [];
+ const rows = data.filter(p=>(!brand||p.brand===brand) && [p.name,p.brand,p.use,p.spec].join(' ').toLowerCase().includes(q.toLowerCase()));
+ const brands = [...new Set(data.map(p=>p.brand))].sort();
+ return new Response(`<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Sản phẩm | VNITS</title><style>
+ *{box-sizing:border-box}body{margin:auto;color:#142c3c;background:#f5f8fa;font:16px/1.55 system-ui}main,header{max-width:1380px;margin:auto;padding:24px 5%}header,form{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #d8e3ea}a,b{color:#14668e;text-decoration:none}h1{font-size:clamp(38px,6vw,66px);margin:0 0 20px;letter-spacing:-.045em}form{margin-bottom:28px}input,select,button{padding:12px;border:1px solid #ccd9df;border-radius:9px;font:inherit;background:white;color:inherit;max-width:100%}input{flex:1;min-width:min(250px,100%)}button{background:#142c3c;color:white;cursor:pointer}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px}article{padding:22px;background:white;border:1px solid #dbe5ec;border-radius:18px;overflow-wrap:anywhere;max-width:580px}article img{width:100%;height:195px;object-fit:contain;margin-bottom:14px}h2{line-height:1.25;margin:6px 0 18px}p{color:#425969}strong{display:block;color:#142c3c}
+ </style><header><a href="/"><img width="125" alt="VNITS" src="/assets/vnits-logo.webp"></a><a href="/">← Trang chủ</a></header>
+ <main><h1>Sản phẩm</h1><form><input name="q" aria-label="Tìm kiếm" placeholder="Tìm theo tên, công dụng, cấu hình" value="${esc(q)}"><select name="hang" aria-label="Hãng"><option value="">Tất cả hãng</option>${brands.map(b=>'<option '+(brand===b?'selected':'')+'>'+esc(b)+'</option>').join('')}</select><button>Tìm kiếm</button><a href="/san-pham">Đặt lại</a></form>
+ <section>${rows.map(p=>`<article><img loading="lazy" referrerpolicy="no-referrer" src="${esc(p.image)}" alt="${esc(p.name)}"><b>${esc(p.brand)}</b><h2>${esc(p.name)}</h2><p><strong>Công dụng</strong>${esc(p.use)}</p><p><strong>Cấu hình</strong>${esc(p.spec)}</p></article>`).join('')||'<p>Chưa có sản phẩm phù hợp.</p>'}</section></main></html>`,{headers:{'content-type':'text/html;charset=utf-8','cache-control':'no-store','content-security-policy':"default-src 'none'; style-src 'unsafe-inline'; img-src 'self' https:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"}});
+}
