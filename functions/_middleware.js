@@ -22,5 +22,13 @@ export async function onRequest(context) {
   url.port = '';
   return Response.redirect(url.toString(), 301);
  }
- return context.next();
+ const response = await context.next();
+ if (!context.env.PRODUCTS || !['/', '/index.html'].includes(url.pathname) ||
+     response.status !== 200 || !response.headers.get('Content-Type')?.includes('text/html')) return response;
+ return new HTMLRewriter()
+  .on('head',{element(el){el.append('<style>.vn-en,html[lang^="en"] .vn-vi{display:none}html[lang^="en"] .vn-en{display:inline}@media(min-width:821px) and (max-width:1390px){.nav .links{gap:8px}.nav .links a{font-size:14px!important;padding-inline:2px!important}.nav .brand small{display:none}}</style>',{html:true})}})
+  .on('nav.links a[href="#partners"],nav.mobile-nav a[href="#partners"]',{element(el){
+    el.after('<a data-vne-key="vnits-catalog" href="/san-pham"><span class="vn-vi">Sản phẩm</span><span class="vn-en">Products</span></a>',{html:true});
+  }}).transform(response);
 }
+
