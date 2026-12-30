@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {generateKeyPairSync,createVerify} from 'node:crypto';
-import {selectApproved,googleAuth,BRANDS} from '../site/lib/catalog.mjs';
+import {selectApproved,googleAuth,BRANDS} from '../site/functions/_shared/catalog.mjs';
 import {onRequest} from '../site/functions/[[path]].js';
 const header=['ID','Trạng thái','Hãng','Loại','Tên','Công dụng','Cấu hình','Hình ảnh'];
 const row=(id,status,brand='Cisco',name='Test product',image='')=>[id,status,brand,'Switch',name,'Use','Spec',image];

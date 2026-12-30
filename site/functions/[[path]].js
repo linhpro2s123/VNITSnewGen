@@ -1,4 +1,4 @@
-import {BRANDS,home,assets,readApproved,escapeHtml as h} from '../lib/catalog.mjs';
+import {BRANDS,home,assets,readApproved,escapeHtml as h} from './_shared/catalog.mjs';
 const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https:; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"};
 const reply=(body,status=200,type='text/html; charset=utf-8')=>new Response(body,{status,headers:{...headers,'Content-Type':type}});
 const brandLink=(b,active='')=>`<a class="brand-choice${active===b.slug?' selected':''}" href="/hang/${b.slug}"${active===b.slug?' aria-current="page"':''}><img src="${assets+b.logo}" alt="" width="136" height="42"><span>${h(b.name)}</span></a>`;
