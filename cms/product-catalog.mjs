@@ -42,8 +42,32 @@ async function products(fetcher){
 async function version(items){const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(items)));return [...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const nav=[['Giới thiệu','/#about'],['Dịch vụ','/#services'],['Đối tác','/#partners'],['Giải pháp','/#solutions'],['Dự án','/#projects'],['Kiến thức','/#resources'],['Sản phẩm',BASE]];
 const navHtml=()=>nav.map(([name,path])=>'<a href="'+path+'"'+(path===BASE?' aria-current="page"':'')+'>'+name+'</a>').join('');
-function header(){return '<header class="topbar"><div class="topbar-in"><a class="identity" href="/" aria-label="VNITS – Trang chủ"><img alt="VNITS" src="/assets/vnits-logo.webp" width="170" height="64"></a><nav class="desktop-nav" aria-label="Điều hướng chính">'+navHtml()+'</nav><div class="top-actions"><a class="button support" href="https://hotro.giaiphaptinhoc.vn/">Hỗ trợ</a><a class="button primary" href="/#contact">Liên hệ tư vấn ↗</a><details class="mobile-menu"><summary aria-label="Mở menu">☰</summary><nav>'+navHtml()+'<a href="/#contact">Liên hệ tư vấn</a></nav></details></div></div></header>'}
-function footer(){return '<footer class="footer"><div class="wrap footer-inner"><div><a href="/"><img src="/assets/vnits-logo.webp" alt="VNITS" width="150" height="56"></a><h2>'+LEGAL+'</h2><p>Mã số thuế: 0312710051 · Thành lập: 26/03/2014</p></div><div><h3>Thông tin liên hệ</h3><p>463/19 Kha Vạn Cân, Phường Thủ Đức, TP. Hồ Chí Minh</p><p><a href="tel:+84938743447">0938 743 447</a> · <a href="mailto:info@giaiphaptinhoc.vn">info@giaiphaptinhoc.vn</a></p><p><a href="/#services">Dịch vụ</a> · <a href="/#partners">Đối tác</a> · <a href="/#contact">Liên hệ</a></p></div></div><div class="wrap footer-copy">© 2027 VNITS Technology Solutions. Bảo lưu mọi quyền.</div></footer>'}
+function header(){return '<header class="topbar" id="page-top"><div class="topbar-in"><a class="identity" href="/" aria-label="VNITS – Trang chủ"><img alt="VNITS" src="/assets/vnits-logo.webp" width="170" height="64"></a><nav class="desktop-nav" aria-label="Điều hướng chính">'+navHtml()+'</nav><div class="top-actions"><a class="button support" href="https://hotro.giaiphaptinhoc.vn/">Hỗ trợ</a><a class="button primary" href="/#contact">Liên hệ tư vấn ↗</a><details class="mobile-menu"><summary aria-label="Mở menu">☰</summary><nav>'+navHtml()+'<a href="/#contact">Liên hệ tư vấn</a></nav></details></div></div></header>'}
+function footer(){return `<footer class="footer" id="footer"><div class="wrap"><div class="footer-head"><a href="/" aria-label="VNITS – Trang chủ"><img class="footer-logo" src="/assets/vnits-logo.webp" alt="VNITS Technology Solutions" width="600" height="223" loading="lazy" decoding="async"></a><h3>${LEGAL}</h3></div><div class="footer-top">
+<div class="footer-company">
+
+
+<p class="footer-description">VNITS cung cấp giải pháp hạ tầng CNTT, tích hợp hệ thống và dịch vụ công nghệ chuyên nghiệp cho doanh nghiệp từ năm 2014.</p>
+<div class="footer-stats"><div><strong>10+</strong><span>Năm kinh nghiệm</span></div><div><strong>100+</strong><span>Dự án hoàn thành</span></div></div>
+<ul class="footer-registration"><li>Mã số thuế: 0312710051</li><li>Thành lập: 26/03/2014</li></ul>
+</div>
+<div class="footer-navigation">
+<h4>Dịch vụ chính</h4>
+<ul><li><a href="/#services">Tư vấn, thiết kế hạ tầng IT</a></li><li><a href="/#services">Triển khai hệ thống</a></li><li><a href="/#services">Bảo trì &amp; nâng cấp</a></li><li><a href="https://hotro.giaiphaptinhoc.vn/" target="_blank" rel="noopener noreferrer">Hỗ trợ kỹ thuật 24/7</a></li></ul>
+<h4>Liên kết</h4>
+<ul><li><a href="/#about">Giới thiệu</a></li><li><a href="/#solutions">Giải pháp</a></li><li><a href="/#projects">Dự án tiêu biểu</a></li><li><a href="/#partners">Đối tác công nghệ</a></li><li><a href="/#contact">Liên hệ</a></li></ul>
+<a class="footer-profile" href="mailto:info@giaiphaptinhoc.vn?subject=Y%C3%AAu%20c%E1%BA%A7u%20Profile%20C%C3%B4ng%20ty%20VNITS">Hồ sơ năng lực công ty</a>
+</div>
+<div class="footer-contacts">
+<h4>Thông tin liên hệ</h4>
+<dl class="footer-detail">
+<div><dt>Địa chỉ</dt><dd>463/19 Kha Vạn Cân, Phường Thủ Đức, TP. Hồ Chí Minh</dd></div>
+<div><dt>Hotline</dt><dd><a href="tel:+84938743447">0938 743 447</a></dd></div>
+<div><dt>Email</dt><dd><a href="mailto:info@giaiphaptinhoc.vn">info@giaiphaptinhoc.vn</a></dd></div>
+<div><dt>Giờ làm việc</dt><dd><span>Thứ 2 – Thứ 7: 08:00 – 17:00</span></dd></div>
+<div><dt>Hỗ trợ trực tuyến</dt><dd><a href="https://hotro.giaiphaptinhoc.vn/" target="_blank" rel="noopener noreferrer">hotro.giaiphaptinhoc.vn</a></dd></div>
+</dl></div></div>
+<div class="footer-bottom"><span>© 2026 VNITS Technology Solutions. Bảo lưu mọi quyền.</span><a href="#page-top">Về đầu trang</a></div></div></footer>`}
 function layout(title,description,path,body,ver,opts={}){
  const full=title+' | VNITS',url=ORIGIN+path;
  // No inline scripts or untrusted HTML. Metadata is escaped independently.
