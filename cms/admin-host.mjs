@@ -1,5 +1,5 @@
-// Only the canonical Pages hostname may serve the CMS, regardless of Access or env configuration.
-export const ADMIN_ORIGIN = 'https://vnits-website-cbt.pages.dev';
+// Only the dedicated Access-protected CMS project hostname may serve CMS routes.
+export const ADMIN_ORIGIN = 'https://vnits-cms.pages.dev';
 export function isAdminPath(pathname) {
  let path = pathname;
  // Account for URL encoding, repeated slashes and alternate case.
@@ -16,3 +16,4 @@ export function isAdminPath(pathname) {
  const normalized = '/' + parts.join('/');
  return /^\/(?:admin(?:[./]|$)|api\/admin(?:[./]|$))/.test(normalized);
 }
+
