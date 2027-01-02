@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi"><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; object-src &#x27;none&#x27;; img-src &#x27;self&#x27; data:; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; font-src &#x27;self&#x27;; connect-src &#x27;none&#x27;; form-action mailto:; media-src &#x27;none&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; script-src-attr &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-h+TAMOmfefE5lrsp01vgeq8rEY+VBKkTiQxEBXTgfcQ=&#x27; &#x27;sha256-Pu88SatV4XAN0hg9IzXAWYxwUpkyWVOx89kK+PHkZGI=&#x27; &#x27;sha256-d350wlL+Y/ZEJSWi7wy2H2HeP8FKGvRG+cOh1deVOAU=&#x27; &#x27;sha256-BeezYPjKZvzPDOhajqr/cXZt5rMYKkEfT71AsWHYz7Y=&#x27; &#x27;sha256-Y4gtf2Z6h8U5kv3IxqwszYit7j433HSscYC/Nw1icqM=&#x27; &#x27;sha256-OEYE8nH/F0hTG0l4CNW2DBPWnWuBkZGlY8vPNcyaF6E=&#x27; &#x27;sha256-AeBJnNDvA6mn7oI4xQVLipsCnIIkysN57nTpPjaFD54=&#x27; &#x27;sha256-/w5vNDyVvFK7etWBcFGyangVskAG7UrElczvbR1E8kY=&#x27; &#x27;sha256-PPHoSSh86fxewqGFvaFSjPFGskv+r8SGVviVVls9pHA=&#x27; &#x27;sha256-PvQxFGhoFzA6HHiAErU/S9IoAadpZz1xcGHauOROuhM=&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; object-src &#x27;none&#x27;; img-src &#x27;self&#x27; data:; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; font-src &#x27;self&#x27;; connect-src &#x27;none&#x27;; form-action mailto:; media-src &#x27;none&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; script-src-attr &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-aTlN1EOGdo8je06RuyPtqHoqrPjIHGkAIJpbEdE5Omg=&#x27; &#x27;sha256-Pu88SatV4XAN0hg9IzXAWYxwUpkyWVOx89kK+PHkZGI=&#x27; &#x27;sha256-d350wlL+Y/ZEJSWi7wy2H2HeP8FKGvRG+cOh1deVOAU=&#x27; &#x27;sha256-BeezYPjKZvzPDOhajqr/cXZt5rMYKkEfT71AsWHYz7Y=&#x27; &#x27;sha256-Y4gtf2Z6h8U5kv3IxqwszYit7j433HSscYC/Nw1icqM=&#x27; &#x27;sha256-OEYE8nH/F0hTG0l4CNW2DBPWnWuBkZGlY8vPNcyaF6E=&#x27; &#x27;sha256-AeBJnNDvA6mn7oI4xQVLipsCnIIkysN57nTpPjaFD54=&#x27; &#x27;sha256-/w5vNDyVvFK7etWBcFGyangVskAG7UrElczvbR1E8kY=&#x27; &#x27;sha256-PPHoSSh86fxewqGFvaFSjPFGskv+r8SGVviVVls9pHA=&#x27; &#x27;sha256-PvQxFGhoFzA6HHiAErU/S9IoAadpZz1xcGHauOROuhM=&#x27;">
 <script id="vnits-clean-url">(function(){
   function cleanChatGPTSource(){
     if(!window.location.search)return;
@@ -1133,7 +1133,7 @@ function vneIntro(){
  setTimeout(()=>$('.pixel-row').style.display='none',Math.max(1850,750+total))}
 const motionProjects=projectData.slice(0,12);const cardLayer=$('.cards');cardLayer.innerHTML=motionProjects.map((d,i)=>'<div class="motion-card" data-project-id="'+d[2]+'"><div class="photo" style="background-image:url('+ASSET[d[2]]+')">'+(d[4]?.hasPhoto?'':'<span class="motion-empty">Chưa có ảnh địa điểm</span>')+'</div><div class="card-label"><small>'+escapeText(d[1])+'</small><b>'+escapeText(d[0])+'</b></div></div>').join('');
 const cards=$$('.motion-card'),story=$('.story'),hero=$('.hero-copy'),panel=$('.panel'),copy=$('.panel .copy'),monitor=$('.monitor'),cover=$('.cover'),footer=$('.story-footer'),nav=$('.nav'),start=performance.now();let cw=190,displayed=[],pSmooth=0,last=start;
-let floorY=0,framePending=0,lastPhase=-1;
+let titleBottom=0,framePending=0,lastPhase=-1;
 function queueFrame(){if(!framePending)framePending=requestAnimationFrame(frame)}
 addEventListener('scroll',queueFrame,{passive:true});
 addEventListener('resize',queueFrame,{passive:true});
@@ -1148,16 +1148,21 @@ function fitHero(){
  h1.style.fontSize=f+'px';h1.style.letterSpacing='-.045em';
  if(W>820){h1.style.whiteSpace='nowrap';const need=h1.scrollWidth,have=h1.parentElement.clientWidth;if(need>have)h1.style.fontSize=(f*have/need*.98)+'px';h1.style.whiteSpace=''}
 }
-// Mép dưới thấp nhất của chữ và nút (không tính hiệu ứng transform)
-function measureFloor(){
- const bottom=(box,el)=>box.offsetTop+el.offsetTop+el.offsetHeight;
- floorY=bottom($('.hero-copy'),$('.hero-cta'));
+// Giữ vùng tiêu đề và CTA thoáng bằng lớp chuyển trong suốt trên vòng xoay.
+function measureFade(){
+ const bottom=el=>hero.offsetTop+el.offsetTop+el.offsetHeight;
+ titleBottom=bottom($('.headline-box'));
+ const ctaBottom=bottom($('.hero-cta'));
+ cardLayer.style.setProperty('--card-fade-start',Math.max(0,titleBottom-8)+'px');
+ cardLayer.style.setProperty('--card-fade-end',Math.max(titleBottom+56,ctaBottom+16)+'px');
 }
 function size(){
-fitHero();measureFloor();cw=innerWidth<=820?Math.min(innerWidth*.30,innerHeight*.23):Math.min(innerWidth*.158,innerHeight*.285);cw=Math.max(64,Math.min(cw,(innerHeight-floorY-14)/1.45));
+fitHero();measureFade();
+cw=innerWidth<=820?Math.min(innerWidth*.34,innerHeight*.26):Math.min(innerWidth*.19,innerHeight*.34);
+cw=Math.max(64,Math.min(cw,(innerHeight-titleBottom-16)/1.20));
 cardLayer.style.setProperty('--cw',cw+'px');displayed=[];queueFrame()}size();addEventListener('resize',size);document.fonts?.ready.then(size);
 function pose(i,p,W,H){
- const mobile=W<=820,R=W*(mobile?1.7:1.28),theta=(i-2.5)*2*Math.asin(Math.min(.9,cw*1.055/(2*R))),ybase=H*(mobile?.79:.72);
+ const mobile=W<=820,R=W*(mobile?1.7:1.28),theta=(i-2.5)*2*Math.asin(Math.min(.9,cw*1.055/(2*R))),ybase=H*(mobile?.78:.68);
  const spread=1+range(p,0,.3)*.12;
  return [W*.5+R*Math.sin(theta)*spread,ybase+R*(1-Math.cos(theta)),theta*180/Math.PI,1,1]}
 let rot=0,rotTarget=0,drag=null,dragged=false,spin=0,hovering=false,autoUntil=0,autoTimer=0;
@@ -1191,7 +1196,7 @@ if(reduced.matches)p=0;
 pSmooth=p;
 const q=pSmooth,heroOpacity=1-range(q,.08,.3);
  const autoActive=!reduced.matches&&!document.hidden&&q<.24&&!drag&&!spin&&!hovering&&now>=autoUntil&&!document.body.classList.contains('vne-active')&&!document.querySelector('.modal.open');
- if(autoActive&&now-start>1500)rotTarget+=Math.max(0,dt)/8500;
+ if(autoActive&&now-start>1500)rotTarget+=Math.max(0,dt)/6900;
 hero.style.opacity=heroOpacity;hero.style.transform='translateY('+(-range(q,0,.35)*45)+'px)';
 hero.style.pointerEvents=heroOpacity>.8?'auto':'none';hero.inert=heroOpacity<.5;
 rot=reduced.matches?rotTarget:mix(rot,rotTarget,1-Math.pow(.88,dt/16.67));
@@ -1202,7 +1207,7 @@ cards.forEach((c,i)=>{
  if(n<=6){if(k>5){const u=k-5;if(u<.5){k=5+u;fade=1-2*u}else{k=u-1;fade=2*u-1}}}
  else if(k>5&&k<6){fade=6-k}else if(k>=n-1){k-=n;fade=1+k}else if(k>=6){k=6;fade=0}
  const [x,y0,a,sc,o]=pose(k,q,W,H),u=reduced.matches?1:range((now-start)/1000,.12+Math.min(i,5)*.07,.85+Math.min(i,5)*.07),rad=Math.abs(a)*Math.PI/180;
- const y=Math.max(y0,floorY+12+cw*sc*(.64*Math.cos(rad)+.5*Math.sin(rad)))+H*.28*(q<.02?1-u:0);
+ const y=Math.max(y0-H*.12*range(q,0,.25),titleBottom+cw*sc*.20)+H*.28*(q<.02?1-u:0);
  const op=o*fade*(q<.02?u:1)*(1-range(q,.34,.55));
  c.dataset.slot=k;c.style.zIndex=Math.round(k*10)+20;
  c.style.transform='translate3d('+(x-cw/2)+'px,'+(y-cw*.64)+'px,0) rotate('+a+'deg)';
@@ -1882,7 +1887,11 @@ main>:is(.section,.contact)>.wrap{margin-block:0;min-width:0}
 #projects .project-card{min-width:0;overflow:hidden}
 @media(max-width:480px){.hero-copy .hero-cta{gap:8px}.hero-copy .hero-cta .btn{padding:10px 12px}}
 #projects .section-head>div{width:100%;max-width:none}
-#projects .section-head h2{width:100%;max-width:none!important;white-space:nowrap!important;font-size:min(3.9vw,56px)!important;letter-spacing:-.04em}
+#projects .section-head h2{width:100%;max-width:none!important;white-space:nowrap!important;font-size:min(3.05vw,44px)!important;letter-spacing:-.035em}
 #projects .section-head h2 span{display:inline;color:inherit;font:inherit;letter-spacing:inherit}
-@media(max-width:600px){#projects .section-head h2{font-size:clamp(23px,6.2vw,32px)!important;white-space:normal!important;text-wrap:balance}}
+@media(max-width:600px){#projects .section-head h2{font-size:clamp(21px,5.6vw,28px)!important;white-space:normal!important;text-wrap:balance}}
+#story .cards{
+  -webkit-mask-image:linear-gradient(to bottom,transparent var(--card-fade-start,30%),#000 var(--card-fade-end,43%));
+  mask-image:linear-gradient(to bottom,transparent var(--card-fade-start,30%),#000 var(--card-fade-end,43%));
+}
 </style></body></html>
