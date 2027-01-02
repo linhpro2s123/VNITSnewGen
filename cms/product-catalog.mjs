@@ -71,7 +71,7 @@ function footer(){return `<footer class="footer" id="footer"><div class="wrap"><
 function layout(title,description,path,body,ver,opts={}){
  const full=title+' | VNITS',url=ORIGIN+path;
  // No inline scripts or untrusted HTML. Metadata is escaped independently.
- return '<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(full)+'</title><meta name="description" content="'+esc(description)+'"><meta name="robots" content="'+(opts.noindex?'noindex,follow':'index,follow,max-image-preview:large')+'"><link rel="canonical" href="'+esc(url)+'"><meta property="og:type" content="website"><meta property="og:title" content="'+esc(full)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:url" content="'+esc(url)+'"><meta property="og:image" content="'+esc(opts.image||ORIGIN+'/assets/vnits-social.webp')+'"><link rel="icon" href="/assets/apple-touch-icon.webp"><link rel="stylesheet" href="/assets/vnits-catalog-20270102-v4.css"><script defer src="/assets/vnits-catalog-20270102-v3.js"></script></head><body data-version="'+esc(ver)+'">'+header()+body+footer()+'</body></html>';
+ return '<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(full)+'</title><meta name="description" content="'+esc(description)+'"><meta name="robots" content="'+(opts.noindex?'noindex,follow':'index,follow,max-image-preview:large')+'"><link rel="canonical" href="'+esc(url)+'"><meta property="og:type" content="website"><meta property="og:title" content="'+esc(full)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:url" content="'+esc(url)+'"><meta property="og:image" content="'+esc(opts.image||ORIGIN+'/assets/vnits-social.webp')+'"><link rel="icon" href="/assets/apple-touch-icon.webp"><link rel="stylesheet" href="/assets/vnits-catalog-20270102-v5.css"><script defer src="/assets/vnits-catalog-20270102-v3.js"></script></head><body data-version="'+esc(ver)+'">'+header()+body+footer()+'</body></html>';
 }
 const count=(all,b,c)=>all.filter(p=>(!b||p.slug===b)&&(!c||p.category===categories.find(x=>x.slug===c)?.name)).length;
 function sidebar(all,b,c){
@@ -83,10 +83,22 @@ function card(p){const url=p.productSlug?productPath(p):'';return '<article clas
 function crumbs(b,c,p){return '<nav class="crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span>›</span><a href="'+BASE+'">Sản phẩm</a>'+(b?'<span>›</span><a href="'+brandPath(b.slug)+'">'+esc(b.name)+'</a>':'')+(c?'<span>›</span><a href="'+pathFor(b?.slug||'',c.slug)+'">'+esc(c.name)+'</a>':'')+(p?'<span>›</span><span>'+esc(p.name)+'</span>':'')+'</nav>'}
 function listPage(all,b,c,ver){const filtered=all.filter(p=>(!b||p.slug===b.slug)&&(!c||p.category===c.name));const title=b&&c?b.name+' – '+c.name:b?'Sản phẩm '+b.name:c?'Sản phẩm '+c.name:'Danh mục sản phẩm công nghệ';const description='Khám phá '+(b?b.name+' ':'')+(c?c.name+' ':'')+'thiết bị công nghệ VNITS tư vấn, triển khai và lắp đặt cho khách hàng doanh nghiệp.';
  const directory=!b&&!c;
+ const descriptions={
+  cisco:'Switch kết nối máy tính, camera và điểm phát Wi-Fi.',
+  hpe:'Máy chủ chạy ứng dụng và máy ảo doanh nghiệp.',
+  aruba:'Wi-Fi cho văn phòng và các chi nhánh.',
+  fortinet:'Tường lửa kiểm soát truy cập và kết nối VPN.',
+  ruckus:'Wi-Fi cho lớp học, khách sạn và nơi đông người.',
+  synology:'NAS lưu trữ, chia sẻ và sao lưu dữ liệu.',
+  dell:'Máy chủ xử lý dữ liệu và vận hành ứng dụng.',
+  sophos:'Tường lửa lọc web và ngăn chặn mã độc.',
+  vertiv:'Bộ lưu điện giữ thiết bị hoạt động khi mất điện.',
+  logitech:'Camera và thiết bị âm thanh cho họp trực tuyến.'
+ };
  const tiles=brands.map(x=>{
    const products=all.filter(p=>p.slug===x.slug);
    const keys=[x.name,...products.map(p=>p.name)].join(' ');
-   return '<a class="brand-tile" href="'+brandPath(x.slug)+'" data-search="'+esc(keys)+'"><span class="brand-art"><img src="/assets/'+x.logo+'" alt="" width="200" height="88"></span><span class="brand-line"><strong>'+esc(x.name)+'</strong><span>'+products.length+' sản phẩm</span><span aria-hidden="true">→</span></span></a>';
+   return '<a class="brand-tile" href="'+brandPath(x.slug)+'" data-search="'+esc(keys)+'"><span class="brand-art"><img src="/assets/'+x.logo+'" alt="" width="200" height="88"></span><span class="brand-line"><strong>'+esc(x.name)+'</strong><span>'+products.length+' sản phẩm</span><span aria-hidden="true">→</span></span><span class="brand-copy">'+esc(descriptions[x.slug]||x.name)+'</span></a>';
  }).join('');
  const directoryHtml='<section class="catalog-main" aria-label="Chọn hãng"><div class="toolbar"><p class="result"><strong id="count">'+brands.length+'</strong> hãng</p><label class="search"><span class="sr-only">Tìm hãng hoặc model</span><input id="search" type="search" placeholder="Tìm hãng hoặc model…" autocomplete="off"></label></div><div id="notice" role="status" class="notice" hidden></div><div id="grid" class="brand-directory">'+tiles+'</div></section>';
  const body='<main class="wrap">'+crumbs(b,c)+'<div class="intro"><div><p class="intro-label">SẢN PHẨM VNITS</p><h1>'+esc(title)+'</h1></div>'+(b?'<img class="hero-logo" src="/assets/'+b.logo+'" alt="'+esc(b.name)+'" width="156" height="58">':'')+'</div><div class="catalog-layout">'+sidebar(all,b?.slug||'',c?.slug||'')+''+(directory?directoryHtml:'<section class="catalog-main" aria-label="Kết quả sản phẩm"><div class="toolbar"><p class="result"><strong id="count">'+filtered.length+'</strong> sản phẩm</p><div class="catalog-actions"><div class="spec-controls" hidden><button type="button" id="spec-expand" aria-controls="grid">Mở tất cả cấu hình</button><button type="button" id="spec-collapse" aria-controls="grid">Thu gọn tất cả</button></div><label class="search"><span class="sr-only">Tìm sản phẩm</span><input id="search" type="search" placeholder="Tìm model hoặc tên sản phẩm…" autocomplete="off"></label></div></div><div id="notice" class="notice"'+(filtered.length?' hidden':'')+'>Chưa có sản phẩm được công bố cho danh mục này.</div><div id="grid" class="grid">'+filtered.map(card).join('')+'</div></section>')+'</div></main>';

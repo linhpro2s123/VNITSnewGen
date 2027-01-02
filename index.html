@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi"><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; object-src &#x27;none&#x27;; img-src &#x27;self&#x27; data:; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; font-src &#x27;self&#x27;; connect-src &#x27;none&#x27;; form-action mailto:; media-src &#x27;none&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; script-src-attr &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-h+TAMOmfefE5lrsp01vgeq8rEY+VBKkTiQxEBXTgfcQ=&#x27; &#x27;sha256-Pu88SatV4XAN0hg9IzXAWYxwUpkyWVOx89kK+PHkZGI=&#x27; &#x27;sha256-DxbXFkc77zlluS/reVRuTOrTT38ZisO92/OifL1nvIo=&#x27; &#x27;sha256-BeezYPjKZvzPDOhajqr/cXZt5rMYKkEfT71AsWHYz7Y=&#x27; &#x27;sha256-EhXQGTuZku+y8M7BgQqhWD0F3wnKFl0xGYvCLqa9pqA=&#x27; &#x27;sha256-OEYE8nH/F0hTG0l4CNW2DBPWnWuBkZGlY8vPNcyaF6E=&#x27; &#x27;sha256-AeBJnNDvA6mn7oI4xQVLipsCnIIkysN57nTpPjaFD54=&#x27; &#x27;sha256-/w5vNDyVvFK7etWBcFGyangVskAG7UrElczvbR1E8kY=&#x27; &#x27;sha256-PPHoSSh86fxewqGFvaFSjPFGskv+r8SGVviVVls9pHA=&#x27; &#x27;sha256-PvQxFGhoFzA6HHiAErU/S9IoAadpZz1xcGHauOROuhM=&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; object-src &#x27;none&#x27;; img-src &#x27;self&#x27; data:; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; font-src &#x27;self&#x27;; connect-src &#x27;none&#x27;; form-action mailto:; media-src &#x27;none&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; script-src-attr &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-h+TAMOmfefE5lrsp01vgeq8rEY+VBKkTiQxEBXTgfcQ=&#x27; &#x27;sha256-Pu88SatV4XAN0hg9IzXAWYxwUpkyWVOx89kK+PHkZGI=&#x27; &#x27;sha256-d350wlL+Y/ZEJSWi7wy2H2HeP8FKGvRG+cOh1deVOAU=&#x27; &#x27;sha256-BeezYPjKZvzPDOhajqr/cXZt5rMYKkEfT71AsWHYz7Y=&#x27; &#x27;sha256-Y4gtf2Z6h8U5kv3IxqwszYit7j433HSscYC/Nw1icqM=&#x27; &#x27;sha256-OEYE8nH/F0hTG0l4CNW2DBPWnWuBkZGlY8vPNcyaF6E=&#x27; &#x27;sha256-AeBJnNDvA6mn7oI4xQVLipsCnIIkysN57nTpPjaFD54=&#x27; &#x27;sha256-/w5vNDyVvFK7etWBcFGyangVskAG7UrElczvbR1E8kY=&#x27; &#x27;sha256-PPHoSSh86fxewqGFvaFSjPFGskv+r8SGVviVVls9pHA=&#x27; &#x27;sha256-PvQxFGhoFzA6HHiAErU/S9IoAadpZz1xcGHauOROuhM=&#x27;">
 <script id="vnits-clean-url">(function(){
   function cleanChatGPTSource(){
     if(!window.location.search)return;
@@ -44,7 +44,7 @@
 
 <style>:root{--bg:#f3f5f7;--ink:#142b3d;--muted:#607383;--blue:#2569a0;--light:#dbe9f2;--orange:#ed9b58;--line:#d0dbe3;--dark:#111f2e;--ease:cubic-bezier(.22,.75,.25,1)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:92px}
+html{scroll-behavior:auto;scroll-padding-top:92px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 Inter,"Segoe UI",Arial,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -975,7 +975,12 @@ html{scroll-padding-top:var(--snap-nav);}
 }
 </style>
 
-</head><body>
+<style>
+@media(prefers-reduced-motion:no-preference){
+@keyframes vnits-arrival{from{opacity:.84}to{opacity:1}}
+main>.section:target .section-head,main>.contact:target h2,#about:target h2,#services:target h2{animation:vnits-arrival .18s ease-out}
+}
+</style></head><body>
 <header class="nav"><a class="brand" href="#story" aria-label="VNITS — Trang chủ"><img src="./assets/vnits-logo.webp" alt="VNITS" width="600" height="223" decoding="async" fetchpriority="high"><small>TECHNOLOGY<br>SOLUTIONS</small></a><nav class="links" aria-label="Điều hướng chính"><a href="#story">Trang chủ</a><a href="#about">Giới thiệu</a><a href="#services">Dịch vụ</a><a href="#partners">Đối tác</a><a href="#solutions">Giải pháp</a><a href="#projects">Dự án</a><a href="#resources">Kiến thức</a><a href="/sanpham">Sản phẩm</a></nav><div class="actions"><a class="btn alt" href="https://hotro.giaiphaptinhoc.vn/" target="_blank" rel="noopener noreferrer">Hỗ trợ</a><a class="btn" href="#contact">Liên hệ tư vấn <span aria-hidden="true">↗</span></a><button class="menu" aria-label="Mở menu" aria-expanded="false">☰</button></div></header><nav class="mobile-nav" aria-label="Điều hướng di động"><a href="#story">Trang chủ</a><a href="#about">Giới thiệu</a><a href="#services">Dịch vụ</a><a href="#partners">Đối tác</a><a href="#solutions">Giải pháp</a><a href="#projects">Dự án</a><a href="#resources">Kiến thức</a><a href="/sanpham">Sản phẩm</a><a href="https://hotro.giaiphaptinhoc.vn/" target="_blank" rel="noopener noreferrer">Hỗ trợ kỹ thuật</a><a href="#contact">Liên hệ tư vấn</a></nav>
 <main><section class="story" id="story"><div class="stage">
 <div class="stage-tag"><i></i> VNITS · Kết nối doanh nghiệp</div>
@@ -1639,9 +1644,6 @@ addEventListener('scroll',queuePaint,{passive:true});
 addEventListener('resize',queuePaint,{passive:true});
 // These five company chapters remain static on scroll and pointer movement.
 queuePaint();
-if(['#about',...list.map(x=>x[0])].includes(location.hash)){
- addEventListener('load',()=>document.querySelector(location.hash)?.scrollIntoView({block:'start',behavior:'instant'}),{once:true});
-}
 })();
 </script>
 <script>
@@ -1653,18 +1655,10 @@ document.getElementById('lead-note').textContent='Vui lòng kiểm tra ứng d�
 <script>
 (()=>{
 const q=s=>document.querySelector(s);
-// Đo và thu gọn từng mục cho vừa một màn hình
-function fit(){
- const nh=q('.nav').offsetHeight,off=innerWidth<=820||document.body.classList.contains('vne-active');
- document.documentElement.style.setProperty('--navh',nh+'px');
- document.querySelectorAll('main>.section:not(#projects)').forEach(sec=>{
-  const kids=[...sec.children];kids.forEach(k=>k.style.zoom='');if(off||!kids.length)return;
-  const need=kids.at(-1).getBoundingClientRect().bottom-kids[0].getBoundingClientRect().top,z=(innerHeight-nh-36)/need;
-  if(z<1)kids.forEach(k=>k.style.zoom=Math.max(.62,z))});
-}
-let t;const later=()=>{clearTimeout(t);t=setTimeout(fit,120)};
-addEventListener('resize',later);addEventListener('load',later);document.fonts?.ready.then(later);later();
-new MutationObserver(later).observe(document.body,{attributes:true,attributeFilter:['class']});
+const bar=q('.nav');
+const measure=()=>document.documentElement.style.setProperty('--navh',bar.offsetHeight+'px');
+measure();
+new ResizeObserver(measure).observe(bar);
 })();
 </script>
 <script>
