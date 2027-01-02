@@ -1,3 +1,4 @@
+import { catalogRequest } from '../cms/product-catalog.mjs';
 import { ADMIN_ORIGIN, isAdminPath } from '../cms/admin-host.mjs';
 
 export async function onRequest(context) {
@@ -22,5 +23,10 @@ export async function onRequest(context) {
   url.port = '';
   return Response.redirect(url.toString(), 301);
  }
+ // Catalog is public read-only; the existing CMS and sync endpoints are untouched.
+ if (url.pathname === '/sanpham' || url.pathname.startsWith('/sanpham/') || url.pathname === '/sitemap.xml') {
+  return catalogRequest(context.request);
+ }
  return context.next();
 }
+
